@@ -1921,11 +1921,11 @@ function chineseClub(name) {
   if (typeof name !== 'string' || !name) return name;
   const text = name.trim();
   if (localizedClubNames.has(text)) return text;
-  if (Object.hasOwn(clubNamesZh, text)) return clubNamesZh[text];
-  return text.replace(clubNamesPattern, (match) => clubNamesZh[match]);
+  if (Object.prototype.hasOwnProperty.call(clubNamesZh, text)) return clubNamesZh[text];
+  return text.replace(clubNamesPattern, (match, prefix, club) => prefix + clubNamesZh[club]);
 }
 const clubNamesPattern = new RegExp(
-  "(?<![A-Za-zÀ-ÖØ-öø-ÿ0-9])(?:" +
+  "(^|[^A-Za-zÀ-ÖØ-öø-ÿ0-9])(" +
     Object.keys(clubNamesZh).sort((a, b) => b.length - a.length)
       .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") +
     ")(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])", "gu"

@@ -12,10 +12,15 @@ function element(tag,text,className){
 }
 function openDetail(...content){
  $('#detail').replaceChildren(...content);
- modal.showModal();
+ if(typeof modal.showModal==='function')modal.showModal();
+ else modal.setAttribute('open','');
  modal.scrollTop=0;
 }
-modal.querySelector('button').onclick=()=>modal.close();
+function closeDetail(){
+ if(typeof modal.close==='function')modal.close();
+ else {modal.removeAttribute('open');modal.dispatchEvent(new Event('close'));}
+}
+modal.querySelector('button').onclick=closeDetail;
 $('#rules').onclick=()=>openDetail(element('h2','收录标准'),
  element('p','满足任一类资格即入选。同一球员的不同赛事、不同年份合并在一份档案里。'),
  element('p','八项主要荣誉包括世界杯、欧冠、欧洲杯和美洲杯冠军，以及欧洲金靴、世界杯助攻王、世界杯金靴和金球奖。选择“全部已收录荣誉”还会计入主要赛事冠军、第一名个人奖和保留的年度阵容。两个榜单都按同一荣誉的不同届次计数。'),
@@ -93,7 +98,7 @@ function personalDates(data){
  return age>=95?birth+' 出生 · 缺少近期生卒证明':birth+' 出生 · '+age+' 岁';
 }
 function bioText(p,clubs){
- const earliest=p.records.at(-1);
+ const earliest=p.records[p.records.length-1];
  const name=p.info[0]||p.name;
  const results=clubs.filter(row=>row[1]);
  const start=results[0];
@@ -140,7 +145,7 @@ function openPlayer(p){
   const photo=photoFor(p.name);
   content.push(photo?portrait(p,photo):missingPhoto());
  }
- const latestClub=clubs.at(-1);
+ const latestClub=clubs[clubs.length-1];
  const state=special?.club || (data.current && chineseClub(data.current)) || (data.retired?'已退役'+(latestClub&&!observations?' · 最后效力于'+latestClub[1]:''):'') || (latestClub?'最后记录：'+latestClub.slice(0,2).filter(Boolean).join(' · '):'尚无可核对的记录');
  content.push(facts([['出生与年龄',personalDates(special||data)],['场上位置',positionsFor(p)],
   ['国籍',special?.nationality || data.country],['代表队',special?.team||data.teams?.map(chineseClub).join('、')||country],
@@ -259,7 +264,7 @@ function render(){
   const card=element('button',undefined,'card');
   const [zh,country,position,number]=p.info;
   const types=p.honours.filter(g=>g.type>=0).map(g=>g.name+' × '+g.entries.length);
-  card.append(element('em',(all?'全部已收录 '+p.total:'八项荣誉 '+p.coreTotal)+' 次'),element('small',country ? [country,positionsFor(p),number && number+' 号'].filter(Boolean).join(' · ') : p.records.at(-1).label+' 起'),
+  card.append(element('em',(all?'全部已收录 '+p.total:'八项荣誉 '+p.coreTotal)+' 次'),element('small',country ? [country,positionsFor(p),number && number+' 号'].filter(Boolean).join(' · ') : p.records[p.records.length-1].label+' 起'),
    element('strong',zh||p.name),element('span',p.name==='Kylian Mbappé'?'':zh?p.name:(p.records.find(r=>r.team)?.team||'个人荣誉')),element('footer',types.join(' · ')));
   card.onclick=()=>{history.pushState(null,'','#'+playerSlug(p.name));openPlayer(p);};
   $('#grid').append(card);
@@ -295,7 +300,7 @@ render();
 function openLinkedPlayer(){
  const player=profiles.find(p=>playerSlug(p.name)===location.hash.slice(1));
  if(player)openPlayer(player);
- else if(modal.open)modal.close();
+ else if(modal.hasAttribute('open'))closeDetail();
 }
 window.addEventListener('hashchange',openLinkedPlayer);
 modal.addEventListener('close',()=>{

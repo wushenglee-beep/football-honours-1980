@@ -558,7 +558,7 @@ const majorHonourNames = {
  "{{lang|pt|Supertaça Cândido de Oliveira|italic=no}}": "葡萄牙超级杯"
 };
 function majorHonourEligible(raw, year) {
-  if (!Object.hasOwn(majorHonourNames, raw) || !Number.isInteger(year)) return false;
+  if (!Object.prototype.hasOwnProperty.call(majorHonourNames, raw) || !Number.isInteger(year)) return false;
   const title = majorHonourNames[raw];
   // The Premier League started in 1992/93, and Scotland's Premier Division in 1975/76.
   if (raw === 'Football League First Division' || raw === 'Football League First Division top scorer') return year <= 1992;

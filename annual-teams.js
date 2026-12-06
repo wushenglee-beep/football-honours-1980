@@ -39,7 +39,7 @@ const annualTeamNames = Object.freeze({
 });
 
 function annualTeamEligible(player, title, year) {
-  if (!Object.hasOwn(annualTeamNames, title)) return false;
+  if (!Object.prototype.hasOwnProperty.call(annualTeamNames, title)) return false;
   // 该泛称涵盖英格兰多个级别，当前归档中只有下列三次入选来自顶级联赛。
   if (title === "PFA Team of the Year") {
     return (player === "Bruno Fernandes" && (year === 2021 || year === 2026)) ||
