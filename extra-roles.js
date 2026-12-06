@@ -1,0 +1,25 @@
+// Explicit player listings and historically labelled final positions.
+const extraRoles = {
+  "Hugo Sánchez":[["中锋"],"https://www.transfermarkt.com/hugo-sanchez/profil/spieler/84528"],
+  "Oleh Blokhin":[["影锋","左边锋"],"https://www.transfermarkt.us/oleg-blokhin/profil/spieler/117372"],
+  "Goran Pandev":[["影锋","右边锋","中锋"],"https://www.transfermarkt.com/goran-pandev/profil/spieler/12563"],
+  "Petar Zhekov":[["中锋"],"https://en.fccska.com/profile/petar-zhekov"],
+  "Josip Skoblar":[["中锋"],"https://www.transfermarkt.com/josip-skoblar/profil/spieler/102785"],
+  "Dudu Georgescu":[["中锋"],"https://www.transfermarkt.co.uk/dudu-georgescu/profil/spieler/133796"],
+  "Erwin Vandenbergh":[["中锋"],"https://www.transfermarkt.com/erwin-vandenbergh/profil/spieler/118167"],
+  "Ľubomír Moravčík":[["前腰","影锋","中前卫"],"https://www.transfermarkt.com/lubomir-moravcik/profil/spieler/6846"],
+  "Tanju Çolak":[["中锋"],"https://www.transfermarkt.co.uk/tanju-colak/profil/spieler/90976"],
+  "Kees Kist":[["中锋"],"https://www.transfermarkt.co.uk/kees-kist/profil/spieler/150618"],
+  "Georgi Slavkov":[["中锋","前腰"],"https://www.national-football-teams.com/player/21281/Georgi_Slavkov.html"],
+  "Jozef Chovanec":[["中前卫","后腰"],"https://www.transfermarkt.us/jozef-chovanec/profil/spieler/106962"],
+  "Tahar El Khalej":[["中后卫","后腰"],"https://www.transfermarkt.co.uk/tahar-el-khalej/profil/spieler/3121"],
+  "Eraldo Monzeglio":[["右后卫"],"https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_final#Details"],
+  "Luigi Allemandi":[["左后卫"],"https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_final#Details"],
+  "Luis Monti":[["中前卫（古典阵型）"],"https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_final#Details"],
+  "Luigi Bertolini":[["左前卫（古典阵型）"],"https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_final#Details"],
+  "Alfredo Foni":[["右后卫"],"https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_final#Details"],
+  "Pietro Serantoni":[["右前卫（古典阵型）"],"https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_final#Details"],
+  "Michele Andreolo":[["中前卫（古典阵型）"],"https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_final#Details"],
+  "Ugo Locatelli":[["左前卫（古典阵型）"],"https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_final#Details"],
+  "Gino Colaussi":[["左边锋"],"https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_final#Details"]
+};
