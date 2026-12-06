@@ -210,19 +210,10 @@ function showAnnualTeams(){
  const year=Number($('#team-year').value);
  const list=$('#team-list');
  list.replaceChildren();
- const groups=new Map();
  const official=worldEleven.find(team=>team.year===year);
- if(official)groups.set(worldElevenName,{members:official.players,source:official.source});
- for(const p of profiles){
-  for(const award of p.honours.filter(group=>group.annual)){
-   if(official && award.name===worldElevenName)continue;
-   if(!award.entries.some(entry=>awardYear(entry.edition)===year))continue;
-   if(!groups.has(award.name))groups.set(award.name,{members:[]});
-   groups.get(award.name).members.push([p.name,p.info[0]]);
-  }
- }
- for(const [name,{members,source}] of groups){
-  list.append(element('h3',name),element('small',source?'完整名单 · '+members.length+' 人':'本站收录的入选球员 · '+members.length+' 人'));
+ if(!official)return;
+ const members=official.players;
+ list.append(element('h3',worldElevenName));
   const ul=element('ul');
   for(const [key,zh] of members){
    const li=element('li');
@@ -235,12 +226,10 @@ function showAnnualTeams(){
    ul.append(li);
   }
   list.append(ul);
-  if(source)list.append(outbound('完整名单来源',source));
- }
- if(!groups.size)list.append(element('p','该年暂无已核实的年度阵容记录。'));
+ list.append(outbound('完整名单来源',official.source));
 }
 const annualYearSelect=$('#team-year');
-for(let year=archiveEnd;year>=archiveStart;year--)annualYearSelect.add(new Option(year+' 年',String(year)));
+for(const {year} of [...worldEleven].reverse())annualYearSelect.add(new Option(year+' 年',String(year)));
 annualYearSelect.onchange=showAnnualTeams;
 showAnnualTeams();
 

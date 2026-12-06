@@ -1661,7 +1661,7 @@ const WORLD_PLAYER_ZH = {
  ...AWARD_PLAYER_ZH,
  'Lionel Messi':['梅西','阿根廷','前锋','10','里奥 利昂内尔'],
  'Andrés Iniesta':['伊涅斯塔','西班牙','中场','6'],
- 'Kylian Mbappé':['配','法国','前锋','10'],
+ 'Kylian Mbappé':['佩','法国','前锋','10'],
  'Thomas Müller':['托马斯·穆勒','德国','前锋','13'],
  'Xavi Hernández':['哈维','西班牙','中场','8'],
  'Harry Kane':['哈里·凯恩','英格兰','前锋','9'],
@@ -1680,7 +1680,7 @@ const coverageNotes = [
  '按获奖年份收录，1980 年及以前排除。1980/81 赛季归入 1981 年；球员的出生年份不影响入选。',
  '世界杯、欧冠、欧洲杯、美洲杯的主力资格按冠军决定战首发认定。入选球员的其他冠军队成员经历也列入相应奖项。',
  '八项主要荣誉沿用原有标准，包括金球奖和欧洲金靴。补充荣誉保留有明确赛事和届次的主要冠军、第一名个人奖及正式年度最佳阵容。并列第一同样收录。',
- '年度阵容注明评选机构和年份。银靴、铜靴、候选名单、月度奖、报刊或媒体另评的奖项及阵容不计入。'
+ '年度阵容仅收录国际职业球员工会世界最佳十一人。银靴、铜靴、候选名单、月度奖、报刊或媒体另评的奖项及阵容不计入。'
 ];
 </script><script>// Edition year, match source, championship-decider starters, champion.
 // EURO 1968 uses the replay. EURO 2020 was played in 2021.
@@ -17057,59 +17057,6 @@ function majorHonourEligible(raw, year) {
   if (title === '非洲足球先生') return year >= 1992;
   return true;
 }
-</script><script>// 精确匹配原文标题。大小写不同的历史奖项有时出自不同评选机构。
-const annualTeamNames = Object.freeze({
-  "FIFA FIFPRO Men's World 11": "国际职业球员工会世界最佳十一人",
-  "FIFA FIFPRO World 11": "国际职业球员工会世界最佳十一人",
-  "FIFA FIFPRO World XI": "国际职业球员工会世界最佳十一人",
-  "FIFA FIFPro World 11": "国际职业球员工会世界最佳十一人",
-  "FIFA FIFPro World XI": "国际职业球员工会世界最佳十一人",
-  "FIFA FIFPro World11": "国际职业球员工会世界最佳十一人",
-  "FIFA/FIFPro World XI": "国际职业球员工会世界最佳十一人",
-  "FIFPRO Men's World 11": "国际职业球员工会世界最佳十一人",
-  "FIFPRO World 11": "国际职业球员工会世界最佳十一人",
-  "FIFPRO World XI": "国际职业球员工会世界最佳十一人",
-  "FIFPro World XI": "国际职业球员工会世界最佳十一人",
-  "FIFA Men's World 11": "国际足联男子年度最佳十一人",
-  "UEFA Fans' Team of the Year": "欧足联球迷票选年度最佳阵容",
-  "UEFA Team of the Year": "欧足联球迷票选年度最佳阵容",
-  "CAF Team of the Year": "非洲足联年度最佳阵容",
-  "CONCACAF Best XI": "中北美洲及加勒比海足联年度最佳阵容",
-  "PFA Team of the Year": "英格兰职业球员工会顶级联赛年度最佳阵容",
-  "PFA First Division Team of the Year": "英格兰职业球员工会顶级联赛年度最佳阵容",
-  "PFA Premier League Team of the Year": "英格兰职业球员工会顶级联赛年度最佳阵容",
-  "Premier League PFA Team of the Year": "英格兰职业球员工会顶级联赛年度最佳阵容",
-  "PFA Scotland Team of the Year": "苏格兰职业球员工会顶级联赛年度最佳阵容",
-  "SPFA Team of the Year": "苏格兰职业球员工会顶级联赛年度最佳阵容",
-  "Ligue 1 Team of the Year": "法国职业球员工会法甲年度最佳阵容",
-  "UNFP Ligue 1 Team of the Year": "法国职业球员工会法甲年度最佳阵容",
-  "Serie A Team of the Year": "意大利球员工会意甲年度最佳阵容",
-  "SJPF Primeira Liga Team of the Year": "葡萄牙职业球员工会葡超年度最佳阵容",
-  "Quinas de Ouro Award – Primeira Liga Best XI": "葡萄牙足协金盾奖葡超最佳十一人",
-  "Swiss Super League Team of the Year": "瑞士职业球员协会年度金阵容",
-  "Trophy Footballer – Prva HNL Team of the Year": "克罗地亚足球奥斯卡甲级联赛年度最佳阵容",
-  "J. League Best Eleven": "日本职业足球联赛年度最佳十一人",
-  "J.League Best XI": "日本职业足球联赛年度最佳十一人",
-  "MLS Best XI": "美国职业足球大联盟年度最佳十一人",
-  "North American Soccer League (NASL) All-Star team": "北美足球联赛年度全明星阵容",
-  "NASL All-Star teams, all-time": "北美足球联赛年度全明星阵容",
-  "Campeonato Brasileiro Série A Team of the Year": "巴西甲级联赛年度最佳阵容",
-  "Qatar Stars League Team of the Year": "卡塔尔星级联赛年度最佳阵容",
-});
-
-function annualTeamEligible(player, title, year) {
-  if (!Object.prototype.hasOwnProperty.call(annualTeamNames, title)) return false;
-  // 该泛称涵盖英格兰多个级别，当前归档中只有下列三次入选来自顶级联赛。
-  if (title === "PFA Team of the Year") {
-    return (player === "Bruno Fernandes" && (year === 2021 || year === 2026)) ||
-      (player === "Gary Shaw" && year === 1981);
-  }
-  // 1992 年英超成立后，英格兰 First Division 改为第二级。
-  if (title === "PFA First Division Team of the Year" && year > 1992) return false;
-  // 比达尔这条记录的原始报道只评了德甲第九轮。
-  if (player === "Arturo Vidal" && title === "Bundesliga Team of the Season" && year === 2011) return false;
-  return true;
-}
 </script><script>const worldEleven = [
   {"year":2005,"source":"https://www.fifpro.org/en/articles/2023/10/history-mens-world-11","players":[["Dida","迪达"],["Paolo Maldini","保罗·马尔蒂尼"],["Alessandro Nesta","亚历山德罗·内斯塔"],["John Terry","约翰·特里"],["Cafu","卡福"],["Frank Lampard","弗兰克·兰帕德"],["Claude Makélélé","克洛德·马克莱莱"],["Zinedine Zidane","齐内丁·齐达内"],["Ronaldinho","罗纳尔迪尼奥"],["Andriy Shevchenko","安德烈·舍甫琴科"],["Samuel Eto'o","萨穆埃尔·埃托奥"]]},
   {"year":2006,"source":"https://www.fifpro.org/en/articles/2023/10/history-mens-world-11","players":[["Gianluigi Buffon","詹路易吉·布冯"],["Gianluca Zambrotta","詹卢卡·赞布罗塔"],["Fabio Cannavaro","法比奥·卡纳瓦罗"],["John Terry","约翰·特里"],["Lilian Thuram","利利安·图拉姆"],["Kaká","卡卡"],["Andrea Pirlo","安德烈亚·皮尔洛"],["Zinedine Zidane","齐内丁·齐达内"],["Ronaldinho","罗纳尔迪尼奥"],["Thierry Henry","蒂埃里·亨利"],["Samuel Eto'o","萨穆埃尔·埃托奥"]]},
@@ -17204,8 +17151,8 @@ function collectHonours(p){
  const groups=new Map();
  function add(type,title,label,source,detail=''){
   if(!inArchive(label))return;
-  const annual=type<0 && ((annualTeamEligible(p.name,title,awardYear(label)) && annualTeamNames[title]) || (title===worldElevenName && title));
-  const name=type>=0 ? awardTitles[type] : annual || (majorHonourNames[title] && majorHonourEligible(title,awardYear(label)) && majorHonourNames[title]);
+  const annual=type<0 && title===worldElevenName;
+  const name=type>=0 ? awardTitles[type] : annual ? worldElevenName : (majorHonourEligible(title,awardYear(label)) && majorHonourNames[title]);
   if(!name)return;
   if(!groups.has(name))groups.set(name,{type,name,annual:Boolean(annual),entries:new Map()});
   const entries=groups.get(name).entries;
@@ -17222,7 +17169,6 @@ function collectHonours(p){
   for(const [type,title,years] of record[1]){
    for(const year of years){
     if(type>=2 && type<=5)continue;
-    if(annualTeamNames[title]===worldElevenName && worldEleven.some(x=>x.year===awardYear(year)))continue;
     // The two 1959 Copa América editions must have a host before they can be merged.
     if(type===7 && year==='1959')continue;
     const source='https://en.wikipedia.org/w/index.php?oldid='+record[0]+'#Honours';
@@ -18376,19 +18322,10 @@ function showAnnualTeams(){
  const year=Number($('#team-year').value);
  const list=$('#team-list');
  list.replaceChildren();
- const groups=new Map();
  const official=worldEleven.find(team=>team.year===year);
- if(official)groups.set(worldElevenName,{members:official.players,source:official.source});
- for(const p of profiles){
-  for(const award of p.honours.filter(group=>group.annual)){
-   if(official && award.name===worldElevenName)continue;
-   if(!award.entries.some(entry=>awardYear(entry.edition)===year))continue;
-   if(!groups.has(award.name))groups.set(award.name,{members:[]});
-   groups.get(award.name).members.push([p.name,p.info[0]]);
-  }
- }
- for(const [name,{members,source}] of groups){
-  list.append(element('h3',name),element('small',source?'完整名单 · '+members.length+' 人':'本站收录的入选球员 · '+members.length+' 人'));
+ if(!official)return;
+ const members=official.players;
+ list.append(element('h3',worldElevenName));
   const ul=element('ul');
   for(const [key,zh] of members){
    const li=element('li');
@@ -18401,12 +18338,10 @@ function showAnnualTeams(){
    ul.append(li);
   }
   list.append(ul);
-  if(source)list.append(outbound('完整名单来源',source));
- }
- if(!groups.size)list.append(element('p','该年暂无已核实的年度阵容记录。'));
+ list.append(outbound('完整名单来源',official.source));
 }
 const annualYearSelect=$('#team-year');
-for(let year=archiveEnd;year>=archiveStart;year--)annualYearSelect.add(new Option(year+' 年',String(year)));
+for(const {year} of [...worldEleven].reverse())annualYearSelect.add(new Option(year+' 年',String(year)));
 annualYearSelect.onchange=showAnnualTeams;
 showAnnualTeams();
 

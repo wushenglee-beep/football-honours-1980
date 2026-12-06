@@ -68,8 +68,8 @@ function collectHonours(p){
  const groups=new Map();
  function add(type,title,label,source,detail=''){
   if(!inArchive(label))return;
-  const annual=type<0 && ((annualTeamEligible(p.name,title,awardYear(label)) && annualTeamNames[title]) || (title===worldElevenName && title));
-  const name=type>=0 ? awardTitles[type] : annual || (majorHonourNames[title] && majorHonourEligible(title,awardYear(label)) && majorHonourNames[title]);
+  const annual=type<0 && title===worldElevenName;
+  const name=type>=0 ? awardTitles[type] : annual ? worldElevenName : (majorHonourEligible(title,awardYear(label)) && majorHonourNames[title]);
   if(!name)return;
   if(!groups.has(name))groups.set(name,{type,name,annual:Boolean(annual),entries:new Map()});
   const entries=groups.get(name).entries;
@@ -86,7 +86,6 @@ function collectHonours(p){
   for(const [type,title,years] of record[1]){
    for(const year of years){
     if(type>=2 && type<=5)continue;
-    if(annualTeamNames[title]===worldElevenName && worldEleven.some(x=>x.year===awardYear(year)))continue;
     // The two 1959 Copa América editions must have a host before they can be merged.
     if(type===7 && year==='1959')continue;
     const source='https://en.wikipedia.org/w/index.php?oldid='+record[0]+'#Honours';
