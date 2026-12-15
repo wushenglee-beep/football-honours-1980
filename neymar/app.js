@@ -1,5 +1,6 @@
 'use strict';
-const {clubs, commons, photos, videos, refs, goals, life, transfers, honours} = archive;
+const {clubs, commons, photos, videos, refs, goals, life, transfers, honours,replays} = archive;
+const publisher = id => replays[id]?.label || videos[id][1];
 const $ = selector => document.querySelector(selector);
 const icon = id => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
 const link = (url, label) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
@@ -7,7 +8,7 @@ const reference = id => link(refs[id][1], refs[id][0]);
 const photo = (id, extra='') => `<img src="assets/${id}.jpg" alt="${photos[id][0]}" ${extra}>`;
 const crest = id => `<img class="crest c${clubs[id][1]}" src="assets/njteam${clubs[id][1]}.png" alt="">`;
 const club = id => `<span class="club">${crest(id)}${clubs[id][0]}</span>`;
-const vidButton = id => `<button class="small-video" data-video="${id}" title="${videos[id][0]}">${icon('play')}${videos[id][1]}</button>`;
+const vidButton = id => `<button class="small-video" data-video="${id}" title="${videos[id][0]}">${icon('play')}${publisher(id)}</button>`;
 const actions = (id, keys) => `<div class="row-actions">${vidButton(id)}<span class="sources">${keys.map(reference).join('')}</span></div>`;
 const rail = $('#rail');
 const imageOffsets = ['--y:33%','--y:8%','--y:6%','--y:5%;--zoom:1.08','--y:19%;--zoom:1.26'];
@@ -21,7 +22,7 @@ rail.innerHTML = goals.map((g,i) => `
     </span>
     <strong>${g.title}</strong>
     <span class="score">${g.teams.join('　')}</span>
-    <span class="source">视频 · ${videos[g.video][1]}　/　${g.date}</span>
+    <span class="source">视频 · ${publisher(g.video)}　/　${g.date}</span>
   </button>`).join('');
 function syncRail(){
   $('#previous').disabled = rail.scrollLeft < 2;
@@ -63,7 +64,10 @@ const dialog = $('dialog');
 const body = $('#modalBody');
 const title = $('#dialogTitle');
 let lastVideo = '';
+let stopPlayback;
 function showModal(heading,content){
+  stopPlayback?.();
+  stopPlayback = null;
   title.textContent = heading;
   body.innerHTML = content;
   if(!dialog.open) dialog.showModal();
@@ -80,15 +84,21 @@ function showVideo(id,fromList){
     <div class="match">${g.teams[0]}<b>${g.teams[1]}</b>${g.teams[2]}</div>
     <div class="meta">${g.date}　·　${g.round}　·　进球 ${g.minute}</div>
     <p>${g.text}</p><div class="why">${g.award}　${reference(g.ref)}</div>` : '';
+  const back = fromList?'<button class="text-video" data-media="videos" data-back="true">返回影像库</button>':'';
+  lastVideo = id;
+  if(g && replays[id]){
+    showModal(g.title,`<div id="replay"></div>${detail}${back}`);
+    stopPlayback = playGoal($('#replay'),replays[id],videos[id],g.title);
+    return;
+  }
   const player = yt ?
     `<iframe class="container" title="${name}" src="https://www.youtube-nocookie.com/embed/${url}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>` :
     `<a class="external-cover" href="${src}" target="_blank" rel="noopener noreferrer">${photo(pic)}<span class="pill yellow">${icon('play')}在央视网观看</span></a>`;
-  lastVideo = id;
   showModal(g ? g.title : name,`${player}
     <div class="video-links"><span>视频来源 · ${link(src,channel + (yt?' / YouTube':''))}</span>${alt?link(alt[1],alt[0]):''}</div>
     ${yt?'<p class="explain">如果无法在此播放，可点击视频来源在原站观看。</p>':''}
     ${detail}${more}
-    ${fromList?'<button class="text-video" data-media="videos" data-back="true">返回影像库</button>':''}`);
+    ${back}`);
 }
 function photoSources(){
   const entries = Object.entries(photos).map(([id,[label,author,file,license]])=>{
@@ -110,13 +120,18 @@ function photoSources(){
 function showLibrary(type,back){
   const isVideo = type==='videos';
   const entries = isVideo?`<div class="media-list">${Object.entries(videos).map(([id,[name,channel,,pic]])=>
-    `<button data-video="${id}">${photo(pic,'loading="lazy"')}<span>${name}<small>视频 · ${channel}</small></span>${icon('play')}</button>`
+    `<button data-video="${id}">${photo(pic,'loading="lazy"')}<span>${name}<small>视频 · ${publisher(id)}</small></span>${icon('play')}</button>`
   ).join('')}</div>`:photoSources();
   showModal('影像库',`<div class="tabs library-nav"><button data-media="videos" aria-pressed="${isVideo}">视频索引</button><button data-media="photos" aria-pressed="${!isVideo}">图片与授权</button></div>${entries}`);
   if(back) body.querySelector(`[data-video="${lastVideo}"]`)?.focus();
 }
 $('#closeModal').onclick = ()=>dialog.close();
-dialog.addEventListener('close',()=>body.replaceChildren());
+dialog.addEventListener('close',()=>{
+  if(dialog.open) return;
+  stopPlayback?.();
+  stopPlayback = null;
+  body.replaceChildren();
+});
 dialog.addEventListener('click',e=>{
   if(e.target!==dialog) return;
   const rect = dialog.getBoundingClientRect();

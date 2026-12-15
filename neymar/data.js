@@ -29,7 +29,7 @@ const archive = (() => {
     olympics:['里约奥运会决赛 · 制胜点球','Olympics','-Jmjn_dJt_4','rio'],
     parc:['王子公园球场亮相','Paris Saint-Germain','KybxDtu_U_8','paris'],
     unfp:['法国职业球员工会颁奖典礼','AFP','pE1ag2Xr9fw','paris'],
-    strasbourg:['对斯特拉斯堡的补时倒钩','Ligue 1','kpF3b6LlP2Q','paris',['央视网 · 天下足球',cctv+'2019/09/16/VIDE70ljoX0omlntDuoVLcuD190916.shtml']],
+    strasbourg:['对斯特拉斯堡的补时倒钩','Ligue 1','kpF3b6LlP2Q','paris'],
     france:['法国超级杯 · 巴黎对南特','beIN SPORTS USA','KaM4JDxmMdM','paris'],
     samba:['内马尔第六次获得桑巴金球奖','央视网 · 天下足球',cctv+'2023/02/13/VIDEZfghzsAdQxRb9LxUbgsl230213.shtml','paris'],
     riyadh:['利雅得新月亮相仪式','AFP Português','Wb5He6CMKyk','hilal'],
@@ -113,5 +113,17 @@ const archive = (() => {
     ['国家队','2013','联合会杯冠军','决赛巴西 3–0 西班牙，内马尔打进第二球。','confed','confed'],
     ['国家队','2016','里约奥运会男足金牌','巴西国奥队在点球大战中以 5–4 战胜德国，首次摘金。','olympics','olympics']
   ];
-  return {clubs,commons,photos,videos,refs,goals,life,transfers,honours};
+  // Keep playback positions against each specific public broadcast.
+  function broadcast(host,guid,episode,page,start,end){
+    return {label:'央视网 · 天下足球',episode,page:cctv+page,start,end,
+      url:`https://${host}/asp/hls/main/0303000a/3/default/${guid}/main.m3u8?maxbr=2048`};
+  }
+  const replays = {
+    flamengo:broadcast('newcntv.qcloudcdn.com','ef8535090f9b499f9e94b28e015178c1','历届普斯卡什奖最佳进球全记录','2022/01/24/VIDEnONXXSJg9puw5Vd3Fm7j220124.shtml',61.4,94.8),
+    villarreal:broadcast('hls.cntv.lxdns.com','718eef70c8e3424dba29a23f7a34ba9d','内马尔巴萨十佳进球精彩回顾','2017/08/14/VIDEU0EfjYbdBSc28fk9wru1170814.shtml',248,273),
+    strasbourg:broadcast('hls.cntv.lxdns.com','60c546eae06f4282be5e29bde46ba947','内马尔倒钩获大巴黎赛季最佳','2020/07/20/VIDE8VMnpLUbZVrh2gI3la6C200720.shtml',2,40),
+    nassaji:broadcast('hls.cntv.lxdns.com','404c6cb301bd4f5f80cb525c58ef6f85','内马尔：归去来兮','2025/02/17/VIDEgwiRZRJ06hEF4UcAlAVu250217.shtml',1189,1198.2),
+    limeira:broadcast('newcntv.qcloudcdn.com','ed9a14affbc14a0790a8b7d9cd085ec8','内马尔角球直接破门领衔一周十佳进球','2025/02/24/VIDE5kCPKdWbwuAI73nG2gOl250224.shtml',201.6,223)
+  };
+  return {clubs,commons,photos,videos,refs,goals,life,transfers,honours,replays};
 })();

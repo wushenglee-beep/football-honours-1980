@@ -134,6 +134,14 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(7px)}
 .external-cover .pill{position:absolute;inset:0;margin:auto;width:max-content}
 .video-links{justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.88rem;color:#c5cbcc;margin-top:12px}
 .video-links a{color:var(--gold)}
+.replay-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#06090a}
+.replay-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.replay-actions button{font-size:.91rem;min-height:44px;padding:6px 16px;border:1px solid #ffffff40;border-radius:24px}
+.replay-actions button:first-child{border-color:var(--gold);color:var(--gold)}
+.replay-actions button:hover{border-color:var(--gold)}
+.replay-caption,.replay-status{font-size:.9rem;line-height:1.7;margin-top:10px;color:#c7cdce}
+.replay-caption a{text-decoration:underline;text-underline-offset:4px;color:var(--gold)}
+.replay-status:empty{display:none}
 .match{justify-content:center;gap:20px;margin:18px 0 4px;font-size:1.3rem;font-weight:650;text-align:center}
 .match b{font:400 2rem/1.4 Anton,sans-serif;color:var(--gold)}
 .meta{text-align:center;color:#c8cccd;font-size:.9rem}
