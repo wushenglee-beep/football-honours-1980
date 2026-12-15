@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b0b">
+  <title>内马尔 · 生涯档案 | Neymar Jr.</title>
+  <meta name="description" content="从桑托斯到巴塞罗那、巴黎与利雅得，再回到桑托斯。回看内马尔的俱乐部最佳进球、成长足迹、转会与主要奖项。">
+  <link rel="preload" href="assets/anton.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4.4Q6.5 2.7 8.2 3.6L21 11.1Q22.5 12 21 12.9L8.2 20.4Q6.5 21.3 6.5 19.6Z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="film" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="3"/><path d="m10 10 5 2.5-5 2.5z" fill="currentColor"/><path d="M6 2h12"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M3 6.5h4l1.5-3h7l1.5 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12v6c0 9-12 9-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 4v4m-5 1h10"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M2 8h19l-4-4M22 16H3l4 4"/></symbol>
+    <symbol id="star" viewBox="0 0 20 20"><path d="m10 0 2.5 7 7.5.35-5.9 4.7 2.1 7.3L10 15l-6.2 4.35 2.1-7.3L0 7.35 7.5 7Z" fill="currentColor"/></symbol>
+    <symbol id="brand" viewBox="0 0 105 46">
+      <g fill="currentColor" transform="translate(10 2) skewX(-13)">
+        <path d="M0 40V0h10l10 19V0h10v40H20L10 21v19zM34 0h25v30l-9 10H31v-9h14l4-4V9H34z"/>
+        <path fill-rule="evenodd" d="M62 0h25l6 7v12l-7 7 7 14H81l-6-13h-3v13H62zm10 9v9h8l3-3v-4l-2-2z"/>
+      </g>
+    </symbol>
+    <clipPath id="cutout" clipPathUnits="objectBoundingBox">
+      <path transform="scale(.0011261261 .001)" d="M0 886Q3 864 10 847L23 818Q27 771 63 753Q72 749 88 729Q113 684 164 647L220 607L242 591L279 559Q299 542 327 531Q342 525 345 517L360 508L355 459L345 438L338 409Q326 416 316 406Q306 397 311 376Q314 364 304 333Q296 296 317 302L323 307L324 266L319 239L322 206L314 197L318 185L315 183L322 173L323 158L321 147L333 132L337 121L343 115L347 108L359 100L363 90L371 92L375 78L379 84L391 75L396 69L401 74L414 69L424 57L429 62L435 56L443 54L448 48L455 53L465 48L473 53L481 49L487 54L492 45L501 55L511 53L519 64L530 66L538 77L548 80L547 86L555 87L558 98L570 108L573 119L584 128L598 150L608 166L615 185L612 187L619 199L617 212L621 225L619 253L615 288Q646 263 649 306Q660 330 647 354Q643 375 637 383Q626 396 607 393L605 475L601 532L601 540L622 561L739 605L804 636Q847 658 852 707Q863 759 864 809Q868 876 847 929L835 1000H0Z"/>
+    </clipPath>
+  </defs>
+</svg>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="内马尔档案首页"><svg><use href="#brand"/></svg><span>内马尔档案</span></a>
+    <nav id="nav" aria-label="主导航">
+      <a href="#home" aria-current="location">首页</a><a href="#goals">最佳进球</a><a href="#story">生平与生涯</a><a href="#transfers">转会记录</a><a href="#honours">荣誉殿堂</a>
+    </nav>
+    <button class="library" data-media="videos"><svg class="icon"><use href="#film"/></svg>影像库</button>
+    <button class="menu round" aria-label="切换导航" aria-controls="nav" aria-expanded="false"><svg class="icon"><use href="#menu"/></svg></button>
+  </div>
+</header>
+<main>
+  <section id="home" aria-label="内马尔简介">
+    <div class="wrap hero">
+      <img class="player" src="assets/brazil.jpg" width="888" height="1000" alt="内马尔身穿黄色巴西队外套，2018 年世界杯" fetchpriority="high">
+      <div class="intro">
+        <div class="country">
+          <svg viewBox="0 0 30 21" width="30" height="21" aria-hidden="true"><rect width="30" height="21" fill="#00a859" rx="2"/><path fill="#ffde00" d="M2 10.5 15 2l13 8.5L15 19Z"/><circle cx="15" cy="10.5" r="5" fill="#173992"/><path d="M10.25 9q5-.2 9.1 3.6" stroke="white" fill="none"/></svg>
+          BRASIL <i></i>
+          <svg viewBox="0 0 112 20" width="90" height="16" aria-label="五星巴西" role="img"><use href="#star" width="20"/><use href="#star" x="23" width="20"/><use href="#star" x="46" width="20"/><use href="#star" x="69" width="20"/><use href="#star" x="92" width="20"/></svg>
+        </div>
+        <h1>NEYMAR <em>JR</em></h1>
+        <div class="sub"><strong>内马尔</strong><i></i>巴西国家队<span>·</span>前锋<span>·</span>10 号</div>
+        <div class="actions">
+          <button class="pill yellow" data-video="doc"><svg class="icon"><use href="#play"/></svg>观看生涯短片</button>
+          <a class="pill" href="#story"><svg class="icon"><use href="#book"/></svg>探索生涯</a>
+        </div>
+      </div>
+      <img class="signature" src="assets/signature.svg" alt="内马尔签名">
+      <button class="credit" data-media="photos"><svg class="icon"><use href="#camera"/></svg>图片来源</button>
+    </div>
+  </section>
+  <section class="wrap block" id="goals">
+    <div class="section-title">
+      <h2>俱乐部最佳进球 <small>BEST GOALS</small></h2>
+      <div class="controls">
+        <button class="round" aria-label="上一场" id="previous"><svg class="icon"><use href="#prev"/></svg></button>
+        <button class="round" aria-label="下一场" id="nextGoal"><svg class="icon"><use href="#next"/></svg></button>
+      </div>
+    </div>
+    <div id="rail" tabindex="0" aria-label="五个时期的代表进球，横向浏览"></div>
+    <div class="note"><span>每段效力期精选一球，获奖及提名以各项评选为准。</span><button data-media="photos">配图来源</button></div>
+  </section>
+  <section class="wrap block" id="story">
+    <div class="section-title"><h2>生平与生涯 <small>BIOGRAPHY</small></h2></div>
+    <div class="profile">
+      <div class="bio">
+        <figure><img src="assets/rio.jpg" loading="lazy" alt="2016 年里约奥运决赛，内马尔主罚点球"><figcaption><button data-media="photos">摄影 · Fernando Frazão / Agência Brasil</button></figcaption></figure>
+        <h3>Neymar da Silva Santos Júnior</h3>
+        <p>内马尔·达席尔瓦·桑托斯·儒尼奥尔</p>
+        <p>1992 年 2 月 5 日出生于巴西圣保罗州。儿时练习的五人制足球，让他习惯了在狭小空间里变向、摆脱。他常从左翼内切，也能在中路为队友创造机会。</p>
+        <button class="text-video" data-video="film"><svg class="icon"><use href="#play"/></svg>央视网 · 从街头足球到巴西队长</button>
+      </div>
+      <div id="timeline"></div>
+    </div>
+  </section>
+  <section class="wrap block" id="transfers">
+    <div class="section-title"><h2>转会记录 <small>TRANSFERS</small></h2></div>
+    <div id="moves"></div>
+  </section>
+  <section class="wrap block" id="honours">
+    <div class="section-title"><h2>荣誉殿堂 <small>HONOURS</small></h2>
+      <div id="tabs" class="tabs" aria-label="筛选主要荣誉"></div>
+    </div>
+    <div id="awards" aria-live="polite"></div>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="#home" class="brand" aria-label="返回首页"><svg><use href="#brand"/></svg></a>
+  <span>内马尔生涯档案 · 非官方球迷专题</span>
+  <button data-media="videos">视频索引</button><button data-media="photos">图片与授权</button>
+</footer>
+<dialog aria-labelledby="dialogTitle">
+  <div class="modal-head"><h2 id="dialogTitle"></h2><button class="round" id="closeModal" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
+  <div id="modalBody"></div>
+</dialog>
+</body>
+</html>
