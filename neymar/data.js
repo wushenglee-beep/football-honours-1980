@@ -114,16 +114,39 @@ const archive = (() => {
     ['国家队','2016','里约奥运会男足金牌','巴西国奥队在点球大战中以 5–4 战胜德国，首次摘金。','olympics','olympics']
   ];
   // Keep playback positions against each specific public broadcast.
-  function broadcast(host,guid,episode,page,start,end){
-    return {label:'央视网 · 天下足球',episode,page:cctv+page,start,end,
+  function broadcast(host,guid,episode,page,start=0,end=null,section='天下足球'){
+    return {label:'央视网 · '+section,episode,page:page.startsWith('https:')?page:cctv+page,start,end,
       url:`https://${host}/asp/hls/main/0303000a/3/default/${guid}/main.m3u8?maxbr=2048`};
   }
+  const chapter=(source,title,start,end)=>({...source,title,start,end});
+  const film=broadcast('hls.cntv.lxdns.com','ab1153ee07f849f1b4bbb927ce83d8ef','世界杯回眸 · 内马尔从街头足球到巴西队长',videos.film[2],0,null,'国际足球');
+  const doc=broadcast('hls.cntv.lxdns.com','404c6cb301bd4f5f80cb525c58ef6f85','内马尔：归去来兮','2025/02/17/VIDEgwiRZRJ06hEF4UcAlAVu250217.shtml');
+  const youth=broadcast('hls.cntv.lxdns.com','202d3d7384634b1fa492b9b4929cc994','巨星年少时：内马尔','https://sports.cctv.com/2025/04/22/VIDEl8zYQ0Xgd2o7x873Y8v1250422.shtml',0,null,'国际足球');
   const replays = {
+    film,doc,
+    childhood:chapter(film,'从街头到球场',7,29),
+    debut:chapter(youth,'少年内马尔 · 桑托斯训练与采访',28,125),
+    selecao:chapter(film,'国家队首秀 · 头球攻破美国队球门',29,47.5),
+    libertadores:chapter(doc,'解放者杯决赛 · 进球与捧杯',117.5,131),
+    campnou:chapter(doc,'告别桑托斯，亮相巴塞罗那',194,233),
+    confed:broadcast('newcntv.qcloudcdn.com','2ba63e09704d4b349ad19eab9fca5b5c','巴西夺得联合会杯冠军','2013/07/01/VIDE1372639443056656.shtml',0,null,'朝闻天下'),
+    berlin:broadcast('hls.cntv.lxdns.com','2802785dd20b435b929ce4cfaa402977','2014/15 赛季欧冠决赛 · 尤文图斯 1–3 巴塞罗那','https://sports.cctv.com/2020/06/04/VIDEaHzrVJbnl364CQsPsH5k200604.shtml',0,null,'欧冠'),
+    olympics:broadcast('hls.cntv.lxdns.com','63827e5ba9d748c4a9a8594d88fd3adc','内马尔点球制胜，巴西夺奥运男足金牌','https://2016.cctv.com/2016/08/21/VIDEyWcMbFTLZIu0VTNB19Yp160821.shtml',0,null,'夺金时刻'),
+    parc:chapter(doc,'巴黎圣日耳曼 · 王子公园球场亮相',603,688),
+    unfp:chapter(doc,'加盟巴黎首季 · 法甲赛场回顾',689,723),
+    france:broadcast('hls.cntv.lxdns.com','91effdc8ef76473680c0ef0eb2a5c8d8','十年九冠，大巴黎称霸法国超级杯','2022/08/01/VIDEm3nVNntuQA4d2UDbSZY6220801.shtml'),
+    samba:broadcast('hls.cntv.lxdns.com','bd0ee5359bf8411891c9d045bc86969b','内马尔第六次获得桑巴金球奖',videos.samba[2]),
+    riyadh:broadcast('newcntv.qcloudcdn.com','6fa110d360d54554914f63555a544ca5','告别欧洲，内马尔转会利雅得新月','2023/08/21/VIDEuD9iX9k1f8pDFZm1JAds230821.shtml'),
+    bolivia:broadcast('hls.cntv.lxdns.com','50f360b7e15e4ffc9c5cbd632032d7ee','内马尔两射一传，巴西大胜玻利维亚','2023/09/11/VIDEpYzZwlUZ6vKQzjeSiUKS230911.shtml'),
+    saudi:chapter(doc,'新月夺冠赛季 · 亮相与比赛回顾',1182,1213),
+    farewell:broadcast('hls.cntv.lxdns.com','cc02ad6677014f0cbaa22cc040570f6e','内马尔告别新月，有望回归桑托斯',videos.farewell[2],0,null,'国际足球'),
+    vila:chapter(doc,'重返桑托斯 · 球迷欢迎仪式',0,84),
     flamengo:broadcast('newcntv.qcloudcdn.com','ef8535090f9b499f9e94b28e015178c1','历届普斯卡什奖最佳进球全记录','2022/01/24/VIDEnONXXSJg9puw5Vd3Fm7j220124.shtml',61.4,94.8),
     villarreal:broadcast('hls.cntv.lxdns.com','718eef70c8e3424dba29a23f7a34ba9d','内马尔巴萨十佳进球精彩回顾','2017/08/14/VIDEU0EfjYbdBSc28fk9wru1170814.shtml',248,273),
     strasbourg:broadcast('hls.cntv.lxdns.com','60c546eae06f4282be5e29bde46ba947','内马尔倒钩获大巴黎赛季最佳','2020/07/20/VIDE8VMnpLUbZVrh2gI3la6C200720.shtml',2,40),
-    nassaji:broadcast('hls.cntv.lxdns.com','404c6cb301bd4f5f80cb525c58ef6f85','内马尔：归去来兮','2025/02/17/VIDEgwiRZRJ06hEF4UcAlAVu250217.shtml',1189,1198.2),
-    limeira:broadcast('newcntv.qcloudcdn.com','ed9a14affbc14a0790a8b7d9cd085ec8','内马尔角球直接破门领衔一周十佳进球','2025/02/24/VIDE5kCPKdWbwuAI73nG2gOl250224.shtml',201.6,223)
+    nassaji:chapter(doc,'亚冠首球 · 纳萨吉对利雅得新月',1189,1198.2),
+    limeira:broadcast('newcntv.qcloudcdn.com','ed9a14affbc14a0790a8b7d9cd085ec8','内马尔角球直接破门领衔一周十佳进球','2025/02/24/VIDE5kCPKdWbwuAI73nG2gOl250224.shtml',201.6,223),
+    worldcup:broadcast('newcntv.qcloudcdn.com','aa64be18c6d34e22b20264526452072e','内马尔：最后一舞，泪已成诗',videos.worldcup[2])
   };
   return {clubs,commons,photos,videos,refs,goals,life,transfers,honours,replays};
 })();
